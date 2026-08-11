@@ -1,0 +1,35 @@
+{
+  "name": "simple-info-face",
+  "author": "Max",
+  "version": "1.0.0",
+  "keywords": ["pebble-app"],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Simple Info Face",
+    "uuid": "9458a816-fd71-4344-afcc-5a6f65509820",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "projectType": "native",
+    "capabilities": [
+      "health",
+      "location"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "font",
+          "name": "FONT_BEBAS_62",
+          "file": "fonts/BebasNeue-Regular.ttf",
+          "characterRegex": "[0-9:APM ]"
+        }
+      ]
+    }
+  }
+}

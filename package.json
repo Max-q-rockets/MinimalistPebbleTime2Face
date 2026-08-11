@@ -1,0 +1,38 @@
+{
+    "author": "Max",
+    "dependencies": {},
+    "keywords": [
+        "pebble-app"
+    ],
+    "name": "max-s-minimalist",
+    "pebble": {
+        "capabilities": [
+            "location",
+            "health"
+        ],
+        "displayName": "Max's minimalist watchface",
+        "enableMultiJS": true,
+        "messageKeys": [],
+        "projectType": "native",
+        "resources": {
+            "media": [
+                {
+                    "characterRegex": "[0-9:APM ]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_62",
+                    "targetPlatforms": null,
+                    "type": "font"
+                }
+            ]
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery"
+        ],
+        "uuid": "35d55675-e1b2-4ea9-a8ab-71b78ad46851",
+        "watchapp": {
+            "watchface": true
+        }
+    },
+    "version": "0.0.4"
+}
