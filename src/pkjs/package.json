@@ -1,35 +1,57 @@
 {
-  "name": "simple-info-face",
-  "author": "Max",
-  "version": "1.0.0",
-  "keywords": ["pebble-app"],
-  "private": true,
-  "dependencies": {},
-  "pebble": {
-    "displayName": "Simple Info Face",
-    "uuid": "9458a816-fd71-4344-afcc-5a6f65509820",
-    "sdkVersion": "3",
-    "enableMultiJS": true,
-    "targetPlatforms": [
-      "emery"
-    ],
-    "watchapp": {
-      "watchface": true
+    "author": "Max",
+    "dependencies": {
+        "@rebble/clay": "^1.0.0"
     },
-    "projectType": "native",
-    "capabilities": [
-      "health",
-      "location"
+    "keywords": [
+        "pebble-app"
     ],
-    "resources": {
-      "media": [
-        {
-          "type": "font",
-          "name": "FONT_BEBAS_62",
-          "file": "fonts/BebasNeue-Regular.ttf",
-          "characterRegex": "[0-9:APM ]"
+    "name": "max-s-minimalist",
+    "pebble": {
+        "capabilities": [
+            "location",
+            "health",
+            "configurable"
+        ],
+        "displayName": "Max's minimalist watchface",
+        "enableMultiJS": true,
+        "messageKeys": [
+            "ShowSeconds"
+        ],
+        "projectType": "native",
+        "resources": {
+            "media": [
+                {
+                    "characterRegex": "[0-9:APM ]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_62",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "characterRegex": "[0-9:]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_84",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "characterRegex": "[0-9-]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_47",
+                    "targetPlatforms": null,
+                    "type": "font"
+                }
+            ]
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery"
+        ],
+        "uuid": "35d55675-e1b2-4ea9-a8ab-71b78ad46851",
+        "watchapp": {
+            "watchface": true
         }
-      ]
-    }
-  }
+    },
+    "version": "0.0.8"
 }

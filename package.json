@@ -1,6 +1,8 @@
 {
     "author": "Max",
-    "dependencies": {},
+    "dependencies": {
+        "@rebble/clay": "^1.1.0"
+    },
     "keywords": [
         "pebble-app"
     ],
@@ -8,11 +10,15 @@
     "pebble": {
         "capabilities": [
             "location",
+            "configurable",
             "health"
         ],
         "displayName": "Max's minimalist watchface",
         "enableMultiJS": true,
-        "messageKeys": [],
+        "manifestVersion": 2,
+        "messageKeys": [
+            "ShowSeconds"
+        ],
         "projectType": "native",
         "resources": {
             "media": [
@@ -22,6 +28,20 @@
                     "name": "FONT_BEBAS_62",
                     "targetPlatforms": null,
                     "type": "font"
+                },
+                {
+                    "characterRegex": "[0-9:]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_84",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "characterRegex": "[0-9-]",
+                    "file": "fonts/BebasNeue-Regular.ttf",
+                    "name": "FONT_BEBAS_47",
+                    "targetPlatforms": null,
+                    "type": "font"
                 }
             ]
         },
@@ -29,10 +49,16 @@
         "targetPlatforms": [
             "emery"
         ],
+        "usesPermissions": [
+            "Internet",
+            "Location",
+            "Timeline",
+            "Health"
+        ],
         "uuid": "35d55675-e1b2-4ea9-a8ab-71b78ad46851",
         "watchapp": {
             "watchface": true
         }
     },
-    "version": "0.0.4"
+    "version": "0.0.8"
 }

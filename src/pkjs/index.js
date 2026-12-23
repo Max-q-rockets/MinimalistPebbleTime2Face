@@ -4,8 +4,17 @@
 // The watch caches it and recomputes sunrise/sunset locally each day,
 // so the face stays correct even with the phone away.
 
-// Must match APPKEY_LATITUDE / APPKEY_LONGITUDE in src/c/main.c.
-// PebbleKit JS accepts string-integer keys without declaring them.
+var Clay = require('@rebble/clay');
+var clayConfig = require('./config');
+
+// Clay handles the showConfiguration and webviewclosed events itself and
+// sends each config item using its messageKey name, which the build maps
+// to MESSAGE_KEY_ShowSeconds on the C side. "ShowSeconds" must therefore
+// stay listed in package.json's messageKeys array.
+var clay = new Clay(clayConfig);
+
+// Location still uses plain numeric keys, which PebbleKit JS accepts
+// without them being declared.
 var APPKEY_LATITUDE = 0;
 var APPKEY_LONGITUDE = 1;
 
@@ -42,7 +51,7 @@ function getLocation() {
   navigator.geolocation.getCurrentPosition(
     locationSuccess,
     locationError,
-    { timeout: 15000, maximumAge: 60000 }
+    { timeout: 15000, maximumAge: 0 }
   );
 }
 
@@ -50,8 +59,16 @@ Pebble.addEventListener('ready',
   function(e) {
     console.log('PebbleKit JS ready!');
     getLocation();
-    // Retry hourly so a failed or stale first fix eventually corrects,
-    // and so the face follows you across time zones.
-    setInterval(getLocation, 60 * 60 * 1000);
+  }
+);
+
+// The watch asks for a fresh fix on a timer. This is the path that
+// actually keeps the face current while travelling: PebbleKit JS is
+// killed when idle, so a setInterval() here would silently stop firing,
+// whereas the watch is always running and can always wake us.
+Pebble.addEventListener('appmessage',
+  function(e) {
+    console.log('Watch requested a location update');
+    getLocation();
   }
 );
